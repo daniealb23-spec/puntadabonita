@@ -3,7 +3,7 @@ import { abrirPanel, activo } from './datos.js';
 import { INICIALES } from './inicial.js';
 import { achicar, MAX_FOTOS } from './foto.js';
 import { aviso, boton, botonBorrar, hacer } from './avisos.js';
-import { iniciarExtras } from './admin-extras.js';
+import { iniciarExtras, llenarExtras } from './admin-extras.js';
 import { fotoSegura, nodo, precioLimpio } from './util.js';
 const $ = i => document.getElementById(i);
 let api, lista = [], actual = null, fotos = [];
@@ -70,7 +70,7 @@ $('restaurar').onchange = () => hacer($('copia'), async () => {
   for (const p of d.productos) await api.guardar(p);
   await refrescar(); aviso(`Se recuperaron ${d.productos.length} productos de la copia.`);
 });
-$('cargar').onclick = () => hacer($('cargar'), async () => { for (const p of INICIALES) await api.guardar(p); await refrescar(); aviso(`Se cargaron ${INICIALES.length} modelos.`); });
+$('cargar').onclick = () => hacer($('cargar'), async () => { const falta = await llenarExtras(); for (const p of INICIALES) await api.guardar(p); await refrescar(); aviso(`Se cargaron ${INICIALES.length} modelos. ${falta || 'Tu página ya está llena.'}`); });
 $('entrar').onsubmit = e => { e.preventDefault(); hacer(e.submitter, async () => { aviso(''); await api.entrar($('correo').value.trim(), $('clave').value); $('clave').value = ''; }); };
 $('olvido').onclick = () => hacer($('olvido'), async () => { const c = $('correo').value.trim(); if (!c) throw new Error('Escribe primero tu correo.'); await api.recuperar(c); aviso('Si el correo tiene cuenta, te llegará un enlace para cambiar la contraseña.'); });
 $('salir').onclick = () => hacer($('salir'), () => api.salir());

@@ -1,4 +1,5 @@
 // Módulo: panel de catálogos en PDF, videos, redes y número de WhatsApp.
+import { NUMERO } from './config.js';
 import { aviso, boton, botonBorrar, hacer } from './avisos.js';
 import { enlaceWeb, perfil, REDES, resolver, video } from './enlaces.js';
 import { cortar } from './pdf.js';
@@ -23,6 +24,18 @@ export async function iniciarExtras(a) {
   $('numero').value = s.numero ? '0' + s.numero.slice(3) : '';
   for (const r in REDES) $(r).value = s[r] || '';
   await Promise.all([verCatalogos(), verVideos()]);
+}
+// Pone el número de respaldo y el catálogo catalogo.pdf del sitio, solo si aún no hay nada guardado.
+export async function llenarExtras() {
+  if (!(await api.leerSitio()).numero && numeroWa(NUMERO)) await api.guardarSitio({ numero: NUMERO, tiktok: '', instagram: '', facebook: '' });
+  let falta = '';
+  if (!(await api.catalogos()).length) {
+    const r = await fetch('catalogo.pdf');
+    if (r.ok) { const b = await r.blob(); await api.subirCatalogo({ titulo: 'Catálogo Puntada Bonita', enlace: '', peso: b.size }, await cortar(b), (i, n) => aviso(`Subiendo el catálogo: ${i} de ${n}. No cierres esta página.`)); }
+    else falta = 'Falta subir el catálogo en PDF.';
+  }
+  await iniciarExtras(api);
+  return falta;
 }
 $('fcat').onsubmit = e => {
   e.preventDefault();
