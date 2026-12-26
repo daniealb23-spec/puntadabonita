@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Panel de Puntada Bonita</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="img/emblema.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--terra:#9c4a2f;--ink:#33211a;--soft:#f6e3da}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
+h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:28px;display:flex;align-items:center;gap:12px}h2{font-size:27px}p{margin:0}
+.w{padding-inline:max(16px,calc((100vw - 920px)/2))}header{background:var(--terra);color:#fff8ef;padding-block:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+main{padding-block:28px;display:grid;gap:34px}section,form{display:grid;gap:16px;align-content:start}
+label{display:grid;gap:6px;font-weight:600}.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+input,textarea{width:100%;min-height:48px;padding:10px 14px;border:2px solid #b08f7f;border-radius:6px;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:#fff}textarea{min-height:96px}
+label.si{display:flex;align-items:center;gap:10px}label.si input{width:24px;min-height:24px;height:24px}
+button,.bt{min-height:46px;padding:9px 20px;border:2px solid var(--terra);border-radius:99px;background:#fff;color:var(--terra);font:700 16px Figtree,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+button.p{background:var(--terra);color:#fff}header button,header .bt{border-color:#fff8ef;background:none;color:#fff8ef}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ffc65c;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:10px}
+#entrar{max-width:420px}#aviso{background:var(--soft);padding:14px 18px;border-radius:6px;font-weight:600}.fuera{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0}.bt:focus-within{outline:3px solid #ffc65c}.lista li.sola{grid-template-columns:minmax(0,1fr)}section[id]{scroll-margin-top:90px}#aviso{position:sticky;top:8px;z-index:2}#aviso.mal{background:#fde0dd;color:#8a1c12}
+#lista,.lista{list-style:none;margin:0;padding:0}#lista li,.lista li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding-block:16px;border-bottom:2px dashed #d9b9aa;align-items:start}
+#lista img{width:92px;height:92px;object-fit:cover;border-radius:6px;background:var(--soft)}#lista .t,.lista .t{display:grid;gap:8px}#lista .b button,.lista .b button{min-height:44px;padding:6px 14px;font-size:15px}
+#fotos{display:flex;flex-wrap:wrap;gap:12px}#fotos figure{margin:0;display:grid;gap:6px;width:130px}#fotos img{width:130px;height:110px;object-fit:cover;border-radius:6px}#fotos button{min-height:44px;padding:4px;font-size:14px}
+#ficha{background:var(--soft);margin-inline:-16px;padding:22px 16px;border-radius:6px}small{font-weight:400}
+@media(max-width:520px){.dos{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="w"><h1><img src="img/emblema.svg" alt="" width="56" height="56">Panel de Puntada Bonita</h1><div class="b"><a class="bt" href="index.html" target="_blank">Ver página</a><button id="salir" hidden>Salir</button></div></header>
+<main class="w"><p id="aviso" role="status" hidden></p>
+<form id="entrar" hidden><h2>Entrar</h2><label>Usuario (correo)<input id="correo" type="email" autocomplete="username" required></label><label>Contraseña<input id="clave" type="password" autocomplete="current-password" required></label><div class="b"><button class="p">Entrar</button><button type="button" id="olvido">Olvidé mi contraseña</button></div></form>
+<div id="panel" hidden style="display:grid;gap:34px">
+<nav class="b" aria-label="Secciones"><a class="bt" href="#sprod">Productos</a><a class="bt" href="#scat">Catálogos PDF</a><a class="bt" href="#svid">Videos</a><a class="bt" href="#ssitio">WhatsApp y redes</a></nav>
+<form id="ficha" hidden><h2 id="titulo">Nuevo producto</h2>
+<label>Nombre<input id="nombre" maxlength="60" required></label>
+<div class="dos"><label>Catálogo<input id="catalogo" list="cats" maxlength="40" placeholder="Ej.: Tapetes"><small>Escribe uno nuevo o elige uno que ya exista.</small></label><datalist id="cats"></datalist><label>Código<input id="codigo" maxlength="20" placeholder="Ej.: PB-07"></label><label>Medida<input id="medida" maxlength="60" placeholder="Ej.: 45 cm"></label><label>Precio en dólares<input id="precio" inputmode="decimal" maxlength="9" placeholder="Ej.: 25"></label></div>
+<label>Descripción<textarea id="descripcion" maxlength="400"></textarea></label>
+<label>Fotos, hasta 3<input id="archivo" type="file" accept="image/*" multiple></label><div id="fotos"></div>
+<label class="si"><input id="visible" type="checkbox" checked>Mostrar en la página</label>
+<div class="b"><button class="p" id="guardar">Guardar producto</button><button type="button" id="cancelar">Cancelar</button></div></form>
+<section id="sprod"><h2 id="total">Productos</h2><div class="b"><button class="p" id="nuevo">Agregar producto</button><button id="cargar" hidden>Cargar los modelos iniciales</button></div><ul id="lista"></ul><div class="b"><button id="copia">Descargar copia de seguridad</button><label class="bt">Recuperar una copia<input id="restaurar" type="file" accept=".json,application/json" class="fuera"></label></div></section>
+<section id="scat"><h2>Catálogos en PDF</h2><form id="fcat"><label>Nombre<input id="cattitulo" maxlength="60" placeholder="Ej.: Catálogo de Navidad"></label><div class="dos"><label>PDF, hasta 8 MB<input id="catpdf" type="file" accept="application/pdf,.pdf"></label><label>O pega un enlace<input id="catenlace" inputmode="url" maxlength="500" placeholder="Ej.: enlace de Google Drive"></label></div><div class="b"><button class="p">Subir catálogo</button></div></form><ul id="listacat" class="lista"></ul></section>
+<section id="svid"><h2>Videos</h2><form id="fvid"><label>Enlace del video<input id="vidurl" inputmode="url" placeholder="Pega aquí el enlace de TikTok"><small>También sirve Instagram, Facebook o YouTube. El video debe ser público.</small></label><label>Título, si quieres<input id="vidtitulo" maxlength="80" placeholder="Ej.: Así nace un tapete"></label><div class="b"><button class="p">Agregar video</button></div></form><ul id="listavid" class="lista"></ul></section>
+<section id="ssitio"><h2>WhatsApp y redes</h2><form id="fsitio"><label>Número que recibe los pedidos<input id="numero" inputmode="tel" placeholder="Ej.: 0991234567"></label><div class="dos"><label>TikTok<input id="tiktok" maxlength="200" placeholder="Ej.: @puntadabonita"></label><label>Instagram<input id="instagram" maxlength="200" placeholder="Ej.: @puntadabonita"></label><label>Facebook<input id="facebook" maxlength="200" placeholder="Pega el enlace de tu página"></label></div><div class="b"><button class="p">Guardar datos</button></div></form></section></div></main>
+<script type="module" src="js/admin.js"></script></body></html>
